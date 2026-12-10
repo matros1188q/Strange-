@@ -178,3 +178,53 @@ body {
   .choice { border-radius: 8px; }
   .meta { padding: 11px 16px; }
 }
+
+
+/* Visual-novel presentation: story first, no RPG HUD */
+.shell { max-width: 1040px; padding-top: 18px; }
+.top { padding: 0 2px 13px; }
+.brand { font: 600 11px/1.3 system-ui,sans-serif; letter-spacing: .16em; }
+.hero { min-height: 205px; padding: 34px 12px 25px; }
+.hero h1 { font-size: clamp(42px,8vw,72px); letter-spacing: .08em; }
+.hero p { max-width: 620px; font-size: 15px; }
+.tools-panel { margin: 0 0 14px; gap: 10px; }
+.tool-card { border-radius: 8px; background: rgba(18,15,17,.76); }
+.tool-card summary { font-size: 10px; letter-spacing: .14em; }
+.frame { border-radius: 9px; overflow: hidden; background: linear-gradient(160deg,rgba(35,27,29,.97),rgba(12,10,12,.985)); }
+.frame::before { inset: 4px; border-radius: 6px; }
+.scene-head { font-size: 10px; letter-spacing: .16em; padding: 15px clamp(18px,4vw,36px) 12px; }
+.scene { padding: clamp(25px,5vw,54px) clamp(20px,6vw,64px) 28px; min-height: 320px; }
+.scene h2 { font-size: clamp(27px,4vw,40px); margin-bottom: 25px; line-height: 1.12; }
+.scene p { font-size: clamp(17px,2vw,19px); line-height: 1.78; max-width: 78ch; color: #e2d6c7; }
+.choices { padding: 4px clamp(20px,6vw,64px) 30px; gap: 9px; }
+.choice { border-radius: 5px; padding: 14px 18px; font-size: 16px; line-height: 1.45; background: linear-gradient(90deg,rgba(82,34,43,.26),rgba(255,255,255,.018)); }
+.choice:hover { transform: translateX(3px); }
+.choice:disabled { filter: grayscale(.35); }
+.meta { justify-content: space-between; font-size: 10px; letter-spacing: .04em; }
+#statTrust, #statFate { display:none !important; }
+.meter { margin-top: 12px; }
+.intro-note { max-width: 620px; margin: 15px auto 0; }
+.footer { letter-spacing: .12em; }
+@media (min-width: 800px) {
+  .shell { padding-left: 26px; padding-right: 26px; }
+  .hero { min-height: 225px; }
+  .tools-panel { grid-template-columns: 1.25fr .75fr; }
+  .scene { min-height: 350px; }
+}
+@media (max-width: 560px) {
+  .shell { padding: 10px 10px 25px; }
+  .top button { padding: 7px 9px; font-size: 10px; }
+  .brand { max-width: 62%; font-size: 9px; }
+  .hero { min-height: 180px; padding: 27px 5px 20px; }
+  .hero h1 { font-size: clamp(37px,11vw,49px); }
+  .hero p { font-size: 13px; }
+  .tools-panel { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .tool-card summary { padding: 11px 9px; font-size: 9px; }
+  .tool-content { padding: 0 10px 11px; font-size: 12px; }
+  .scene { padding: 24px 18px 18px; min-height: 0; }
+  .scene h2 { font-size: 27px; margin-bottom: 18px; }
+  .scene p { font-size: 16px; line-height: 1.68; margin-bottom: 14px; }
+  .choices { padding: 2px 14px 20px; }
+  .choice { font-size: 14px; padding: 13px 13px; }
+  .meta { padding: 10px 14px; }
+}
