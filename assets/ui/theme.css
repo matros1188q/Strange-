@@ -228,3 +228,107 @@ body {
   .choice { font-size: 14px; padding: 13px 13px; }
   .meta { padding: 10px 14px; }
 }
+
+
+/* Narrative scene treatment — no combat/RPG widgets */
+.scene {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(116,47,56,.16), transparent 42%),
+    linear-gradient(180deg, rgba(10,8,10,.08), rgba(10,8,10,.22));
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(46vw, 360px);
+  aspect-ratio: 1;
+  right: -9%;
+  top: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(179,126,78,.10), rgba(84,33,43,.07) 34%, transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.scene h2 {
+  position: relative;
+  padding-bottom: 19px;
+  margin-bottom: 22px;
+}
+.scene h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(230px, 62%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--strange-bronze-light), rgba(198,163,106,.18), transparent);
+}
+.scene p {
+  max-width: 76ch;
+  text-wrap: pretty;
+}
+.scene p:first-of-type::first-letter {
+  float: left;
+  color: var(--strange-bronze-light);
+  font: 46px/.82 Georgia,serif;
+  padding: 5px 8px 0 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+.scene-head span:first-child { font-weight: 700; }
+.scene-head span:last-child { color: rgba(226,210,178,.56); }
+.choices { position: relative; }
+.choices::before {
+  content: "ТВОЙ ВЫБОР";
+  display: block;
+  color: rgba(198,163,106,.72);
+  font: 9px/1.2 system-ui,sans-serif;
+  letter-spacing: .22em;
+  margin: 0 0 2px 2px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+.choice::first-letter { color: var(--strange-bronze-light); }
+.choice:focus-visible, .top button:focus-visible, .tool-card summary:focus-visible {
+  outline: 2px solid var(--strange-bronze-light);
+  outline-offset: 3px;
+}
+.tool-card summary { user-select: none; }
+.tool-card[open] { border-color: rgba(198,163,106,.48); }
+.meta { font-size: 10px; }
+@media (max-width: 560px) {
+  .scene::before { width: 68vw; right: -24%; top: -8%; }
+  .scene p:first-of-type::first-letter { font-size: 39px; }
+  .choices::before { margin-bottom: 3px; }
+  .choice { min-height: 50px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene h2 { animation: strange-title-in .42s ease-out both; }
+  .scene p { animation: strange-copy-in .48s ease-out both; }
+  .scene p:nth-of-type(2) { animation-delay: .04s; }
+  .scene p:nth-of-type(3) { animation-delay: .08s; }
+  .choice { animation: strange-choice-in .32s ease-out both; }
+  .choice:nth-child(2) { animation-delay: .035s; }
+  .choice:nth-child(3) { animation-delay: .07s; }
+  .choice:nth-child(4) { animation-delay: .105s; }
+}
+@keyframes strange-title-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes strange-copy-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes strange-choice-in {
+  from { opacity: 0; transform: translateX(-5px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene h2, .scene p, .choice { animation: none !important; }
+}
