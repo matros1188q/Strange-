@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="corner" viewBox="0 0 120 120"><path d="M8 112V30Q8 8 30 8H112M8 62Q34 62 34 36Q34 20 48 20Q62 20 62 34Q62 46 50 46Q42 46 42 38M8 84Q48 84 48 48Q48 32 64 32Q80 32 80 48Q80 60 68 60" fill="none" stroke="#b18b58" stroke-width="2"/><path d="M14 106L28 92M14 92L28 106" stroke="#d0ad72"/></symbol>
+<symbol id="divider" viewBox="0 0 500 24"><path d="M0 12H210L238 12L250 2L262 12H290L310 12H500" stroke="#9c7848" stroke-width="1"/><path d="M250 2L260 12L250 22L240 12Z" fill="#9c7848"/></symbol>
+</svg>

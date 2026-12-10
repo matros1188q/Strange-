@@ -1,0 +1,75 @@
+:root {
+  --strange-ink: #100e10;
+  --strange-panel: #1b1719;
+  --strange-panel-raised: #241d20;
+  --strange-oxblood: #54212b;
+  --strange-oxblood-bright: #7a303a;
+  --strange-bronze: #9c7848;
+  --strange-bronze-light: #c6a36a;
+  --strange-parchment: #e2d2b2;
+  --strange-muted: #9e907e;
+  --strange-candle: #e0ad63;
+  --strange-line: rgba(198, 163, 106, .34);
+  --strange-shadow: 0 16px 42px rgba(0,0,0,.48);
+  --strange-radius: 14px;
+}
+.strange-screen {
+  color: var(--strange-parchment);
+  background: radial-gradient(ellipse at 50% 0%, #352126 0%, var(--strange-ink) 68%);
+  min-height: 100%;
+}
+.strange-panel {
+  position: relative;
+  color: var(--strange-parchment);
+  background: linear-gradient(155deg, rgba(42,33,34,.97), rgba(19,16,18,.98));
+  border: 1px solid var(--strange-line);
+  border-radius: var(--strange-radius);
+  box-shadow: var(--strange-shadow), inset 0 1px rgba(255,235,194,.06);
+}
+.strange-panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(198,163,106,.13);
+  border-radius: calc(var(--strange-radius) - 4px);
+  pointer-events: none;
+}
+.strange-title {
+  color: var(--strange-bronze-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: .045em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+}
+.strange-copy {
+  color: var(--strange-parchment);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.58;
+}
+.strange-muted { color: var(--strange-muted); }
+.strange-button {
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid var(--strange-bronze);
+  border-radius: 9px;
+  color: #f0dfc0;
+  background: linear-gradient(180deg, #71303a, #421b24);
+  box-shadow: inset 0 1px rgba(255,230,190,.15), 0 5px 16px rgba(0,0,0,.3);
+  font: 600 15px Georgia, "Times New Roman", serif;
+  letter-spacing: .025em;
+}
+.strange-button:active { transform: translateY(1px); filter: brightness(1.12); }
+.strange-button--secondary {
+  color: var(--strange-bronze-light);
+  background: linear-gradient(180deg, #302629, #1a1518);
+  border-color: rgba(198,163,106,.55);
+}
+.strange-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--strange-bronze), transparent);
+  opacity: .7;
+}
+@media (max-width: 520px) {
+  .strange-panel { border-radius: 11px; }
+  .strange-button { min-height: 48px; width: 100%; }
+}
